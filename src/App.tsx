@@ -211,14 +211,35 @@ function App() {
                 <section id="services" className="bg-white py-24">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="max-w-2xl">
-                            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-secondary">Why Choose Us</p>
+                            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-secondary">Services</p>
                             <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">Premium logistics support built around trust, speed, and performance.</h2>
+                        </div>
+                        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                            {services.map((service, index) => {
+                                const Icon = service.icon;
+                                return (
+                                    <motion.div key={service.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ delay: index * 0.05 }} whileHover={{ y: -8, scale: 1.02 }} className="rounded-[1.75rem] border border-slate-200 bg-lightbg p-6 shadow-sm">
+                                        <div className="inline-flex rounded-2xl bg-primary/10 p-3 text-primary"><Icon size={24} /></div>
+                                        <h3 className="mt-5 text-xl font-semibold text-slate-900">{service.title}</h3>
+                                        <p className="mt-3 text-sm leading-7 text-slate-600">{service.text}</p>
+                                    </motion.div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="bg-lightbg py-24">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <div className="max-w-2xl">
+                            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-secondary">Why Choose Us</p>
+                            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">Built for dependable freight movement and premium customer care.</h2>
                         </div>
                         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                             {features.map((feature, index) => {
                                 const Icon = feature.icon;
                                 return (
-                                    <motion.div key={feature.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ delay: index * 0.05 }} whileHover={{ y: -8, scale: 1.02 }} className="rounded-[1.75rem] border border-slate-200 bg-lightbg p-6 shadow-sm">
+                                    <motion.div key={feature.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ delay: index * 0.05 }} whileHover={{ y: -8, scale: 1.02 }} className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm">
                                         <div className="inline-flex rounded-2xl bg-primary/10 p-3 text-primary"><Icon size={24} /></div>
                                         <h3 className="mt-5 text-xl font-semibold text-slate-900">{feature.title}</h3>
                                         <p className="mt-3 text-sm leading-7 text-slate-600">{feature.text}</p>
